@@ -30,12 +30,15 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
 
+    - name: Make gradlew executable
+      run: chmod +x ./gradlew
+
     - name: Build with Gradle
       run: ./gradlew build
 
     - name: Save build artifacts
       if: success()
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: app-libs
         path: app/build/libs/*.jar
@@ -61,7 +64,7 @@ jobs:
         path: app/build/libs
 
     - name: Run black box tests
-      run: java -jar NATT.jar -c https://gitlab.com/ap5vs/test-config/im-server-config/-/raw/main/test-config-4.yaml?ref_type=heads
+      run: java -jar NATT.jar -nc https://gitlab.com/ap5vs/test-config/im-server-config/-/raw/main/test-config-4.yaml?ref_type=heads
 
     - name: Save test report
       if: success()
